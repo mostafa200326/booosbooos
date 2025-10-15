@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>بسنتوتة ❤️</title>
+    <style>
+      :root {
+        --bg1: #100018;
+        --bg2: #2b003b;
+        --accent: #ff5aa7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cairo", sans-serif;
+        background: radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 90, 150, 0.06),
+            transparent 20%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        color: #fff;
+        overflow: hidden;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 920px;
+        padding: 28px;
+        text-align: center;
+      }
+
+      /* العنوان الابتدائي */
+      #name {
+        font-size: clamp(32px, 8vw, 72px);
+        cursor: pointer;
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 14px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.01)
+        );
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        transition: transform 0.35s ease, filter 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #name.decor {
+        background: transparent;
+        transform: scale(1.02);
+        background-clip: text;
+      }
+
+      /* ستايل العنوان المزخرف بعد الضغط */
+      .title-decor {
+        font-size: clamp(34px, 9vw, 72px);
+        font-weight: 700;
+        background: linear-gradient(90deg, #ff6ea7, #ffd166, #8ef3ff, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transform-origin: center;
+        animation: shimmer 6s linear infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          filter: hue-rotate(0deg) saturate(1);
+        }
+        50% {
+          filter: hue-rotate(30deg) saturate(1.05);
+        }
+        100% {
+          filter: hue-rotate(0deg) saturate(1);
+        }
+      }
+
+      /* القلب الأحمر للبدء */
+      #startHeart {
+        margin-top: 12px;
+        font-size: clamp(42px, 10vw, 96px);
+        color: #ff2d55;
+        cursor: pointer;
+        display: none;
+        animation: pulse 1.15s infinite;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.18);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* الجملة الصغيرة "أنا رخم..." */
+      #prompt {
+        margin-top: 10px;
+        font-size: clamp(14px, 3.6vw, 20px);
+        color: rgba(255, 255, 255, 0.92);
+        display: none;
+      }
+
+      /* حاوية النص المتحرك */
+      #textBox {
+        margin-top: 20px;
+        min-height: 4.2em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(6px);
+        font-size: clamp(16px, 4.5vw, 28px);
+        color: #ffd9ec;
+        line-height: 1.4;
+        white-space: pre-wrap;
+        display: none;
+        position: relative;
+      }
+
+      /* زر الإيقاف (القلب الأبيض) فوق الكلام */
+      #stopBtn {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        font-size: clamp(28px, 6.5vw, 44px);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 999px;
+        display: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #stopBtn .heartIcon {
+        display: inline-block;
+        animation: growShrink 1.2s infinite;
+      }
+      @keyframes growShrink {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.18);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      #stopBtn.paused {
+        background: rgba(255, 255, 255, 0.28);
+        color: #ff2d55;
+      }
+      #stopBtn.paused .heartIcon {
+        animation-play-state: paused;
+        transform: scale(1.08);
+      }
+
+      /* قلوب صغيرة طايرة */
+      .floating-heart {
+        position: fixed;
+        bottom: -60px;
+        color: rgba(255, 90, 150, 0.95);
+        font-size: 1.2rem;
+        pointer-events: none;
+        animation: floatUp linear forwards;
+        text-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-900px) scale(0.8);
+          opacity: 0;
+        }
+      }
+
+      /* دخان ناعم */
+      .smoke {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+            circle at 10% 20%,
+            rgba(255, 130, 180, 0.02),
+            transparent 8%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(120, 80, 200, 0.03),
+            transparent 8%
+          );
+        pointer-events: none;
+        z-index: 0;
+        mix-blend-mode: screen;
+        opacity: 0.9;
+      }
+
+      /* حالات خفيفة للـ body عندما متوقف */
+      body.paused * {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+      body.paused {
+        filter: brightness(0.85) blur(0.6px);
+      }
+
+      /* responsive tweaks */
+      @media (max-width: 420px) {
+        #startHeart {
+          font-size: 56px;
+        }
+        #name {
+          font-size: 30px;
+        }
+        #textBox {
+          font-size: 18px;
+          padding: 12px;
+        }
+        #stopBtn {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="smoke"></div>
+
+    <div class="wrap" id="mainWrap">
+      <div id="initial">
+        <div id="name">بسنت (دوسي هنا)</div>
+      </div>
+
+      <div id="decor" style="display: none">
+        <div class="title-decor" id="titleDecor">بسنتوتة 🌸✨</div>
+        <div id="startHeart">❤️</div>
+        <div id="prompt">أنا رخم معلش 😅 دوسي عالقلب يا بسنتوتة ❤️</div>
+      </div>
+
+      <div id="textBox" aria-live="polite"></div>
+    </div>
+
+    <div id="stopBtn"><span class="heartIcon">🤍</span></div>
+
+    <!-- ضع ملف الأغنية بنفس اسم الملف داخل نفس المجلد -->
+    <audio id="song" src="hosseny-toleit.mp3"></audio>
+
+    <script>
+      /* ===== عناصر الصفحة ===== */
+      const nameBtn = document.getElementById("name");
+      const initial = document.getElementById("initial");
+      const decor = document.getElementById("decor");
+      const startHeart = document.getElementById("startHeart");
+      const prompt = document.getElementById("prompt");
+      const textBox = document.getElementById("textBox");
+      const stopBtn = document.getElementById("stopBtn");
+      const heartIcon = stopBtn.querySelector(".heartIcon");
+      const song = document.getElementById("song");
+      const body = document.body;
+
+      /* ===== الرسائل (200 جملة) ===== */
+      /* أول 20 مخصوصة لـ بسنتوتة */
+      const messages = [
+        "بحبك يا بسنتوتة ❤️", 
+        "يا بسنتوتة انتي كل الدنيا", 
+        " ضحكتك نورت يومي",
+        " قلبي معاكي", 
+        " انتي فرحتي", 
+        " دايمًا في بالي", " إنتي ملاكي", 
+        " بحب صوتك جدا", " كل حاجة حلوة ليك", " عمري ليك", 
+        " وجودك يطمنني", " إنتي سبب سعادتي", " عيونك سحر", 
+        " ضحكتك دواء لروحي", " إنتي أحلى مفاجأة حصلتلي", 
+        " طولك على قلبي", " انتي أحلى ما في حياتي",
+         /* باقي 180 جملة عامة (قصيرة باللهجة المصرية) */ "بحبك من غير سبب ❤️", "أنتي ماليه قلبي فرح", 
+         "صوتك بيدفي قلبي", "ضحكتك بتنور يومي", "نفسي أشوفك دلوقتي", "لما بتضحكي الدنيا بتحلى", "قلبي ليكي دومًا",
+          "انتِ أحلى من الكلام", "وجودك يغير مزاجي", "ابتسامتك علاج", "أحلى أيام معاك", "إنتي حتة مني", "بحس بأمان جنبك", 
+          "أحب أشوفك بتضحكي", "أنتي سر سعادتي", "لما تبصي الدنيا تقف", "كل يوم بحبك جديد", "إنتي سبب كل بهجة",
+           "نفسي أقولك قد ايه بحبك", "قلبك جميل ونقي", "أعيش عشان أشوفك مبسوطة", "لو افتكرك أبتسم طول اليوم", "انتِ سند وقوة", "حياتي بقت غير لما عرفتك", "بحبك فوق ما تتخيلي", "هفضل جنبك مهما حصل", "ضحكك ليه تأثير سحري", "كل حاجة أحلى بوجودك", "قلبك منور بالطيبة", "عايز أكون سبب فرحتك", "كل دقيقة معاكي غالية", "بحس إني محظوظ بيكي", "بتخلّيني أحس بالسلام", "انتي أحلى صدفة في حياتي", "بحب طريقة كلامك", "انتي ملاك مش إنسانة", "أحلم تبقي جنبي طول العمر", "ضحكتك بتعطيني طاقة", "عشقي ليكي صادق", "انتي روحي قبل ما تكوني حبيبتي", "انتي أجمل ما شفته عيني", "لما تبصي لي الدنيا تبقى عيد", "صوتك يطمنني في أي وقت", "معاكي كل شيء ليه معنى", "بحس إنك نصي التاني", "قربك بخليني أسعد إنسان", "أحب كل تفصيلة فيك", "كل لحظة تفكرني بيكي", "ضحكتك بتنسي الهموم", "انتي أجمل من كل الكلام", 
+        "ربنا يخليكي ليا يارب وبجد بحبك من كل قلبي ❤",
+      ]; // مجموع الرسائل = 200
+
+      /* ===== إعدادات السرعة ===== */
+      const charDelay = 50; // ملّي ثانية لكل حرف (سريع جداً)
+      const betweenDelay = 500; // ملّي ثانية بين الجمل
+
+      /* ===== حالة التشغيل ===== */
+      let isPlaying = false;
+      let isPaused = false;
+      let currentIndex = 0;
+      let currentChar = 0;
+      let typingPromiseResolve = null;
+
+      /* ===== وظائف مساعدة ===== */
+      function sleep(ms) {
+        return new Promise((res) => setTimeout(res, ms));
+      }
+
+      /* دالة لإنشاء قلوب طائرة */
+      function spawnFloatingHeart() {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.innerText = "❤️";
+        const size = Math.random() * 28 + 14;
+        el.style.fontSize = size + "px";
+        el.style.left = Math.random() * (window.innerWidth - 40) + "px";
+        el.style.bottom = -40 + "px";
+        document.body.appendChild(el);
+        el.style.zIndex = 5;
+        // إزالة بعد انتهاء الحركة
+        setTimeout(() => {
+          el.remove();
+        }, 7000);
+      }
+
+      /* بدء توليد قلوب دورية عند بداية العرض */
+      let heartsInterval = null;
+      function startHeartsLoop() {
+        if (heartsInterval) return;
+        heartsInterval = setInterval(() => spawnFloatingHeart(), 600);
+      }
+      function stopHeartsLoop() {
+        if (!heartsInterval) return;
+        clearInterval(heartsInterval);
+        heartsInterval = null;
+      }
+
+      /* ===== عرض الديكور عند الضغط على الاسم ===== */
+      nameBtn.addEventListener("click", () => {
+        initial.style.display = "none";
+        decor.style.display = "block";
+        // تأثير دخول خفيف
+        decor.animate(
+          [
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 360, fill: "forwards" }
+        );
+        // إظهار العناصر
+        document.getElementById("titleDecor").style.display = "block";
+        startHeart.style.display = "block";
+        prompt.style.display = "block";
+      });
+
+      /* ===== عند الضغط على القلب الأحمر لبدء العرض ===== */
+      startHeart.addEventListener("click", async () => {
+        // اخفاء العناصر الأساسية
+        decor.style.display = "none";
+        textBox.style.display = "flex";
+        stopBtn.style.display = "block";
+        // إعادة تعيين مؤشرات
+        currentIndex = 0;
+        currentChar = 0;
+        isPlaying = true;
+        isPaused = false;
+        body.classList.remove("paused");
+        heartIcon.textContent = "🤍";
+        // شغّل القلوب الطافية
+        startHeartsLoop();
+        try {
+          await song.play();
+        } catch (e) {}
+        playSequence();
+      });
+
+      /* ===== زر الوقف/الاستئناف (قلب أبيض) ===== */
+      stopBtn.addEventListener("click", async () => {
+        if (!isPlaying) return;
+        if (!isPaused) {
+          // إيقاف كامل للموقع (موسيقى + كتابة + تأثيرات)
+          isPaused = true;
+          song.pause();
+          body.classList.add("paused");
+          stopBtn.classList.add("paused");
+          heartIcon.textContent = "❤️";
+          // قلوب متوقفة مؤقتاً
+          stopHeartsLoop();
+        } else {
+          // استئناف
+          isPaused = false;
+          stopBtn.classList.remove("paused");
+          heartIcon.textContent = "🤍";
+          body.classList.remove("paused");
+          startHeartsLoop();
+          try {
+            await song.play();
+          } catch (e) {}
+          // استكمال ما كنا بنكتبه
+          if (typingPromiseResolve) typingPromiseResolve();
+        }
+      });
+
+      /* ===== دالة تشغيل سلسلة الرسائل بتأثير الكتابة مع إمكانية الإيقاف والاستئناف ===== */
+      async function playSequence() {
+        while (currentIndex < messages.length && isPlaying) {
+          const line = messages[currentIndex];
+          textBox.textContent = "";
+          currentChar = 0;
+          // لكل حرف في السطر
+          while (currentChar < line.length) {
+            // لو الإيقاف مفعل، انتظر حتى الاستئناف
+            if (isPaused) {
+              await new Promise((res) => (typingPromiseResolve = res));
+              typingPromiseResolve = null;
+            }
+            // اكتمال حالة اللعب (مثلاً اغنية انتهت)
+            if (!isPlaying) return;
+            textBox.textContent += line.charAt(currentChar);
+            currentChar++;
+            await sleep(charDelay);
+          }
+          // بعد السطر انتظر بينDelay لكن مع مراقبة الإيقاف
+          let waited = 0;
+          while (waited < betweenDelay) {
+            if (!isPlaying) return;
+            if (!isPaused) {
+              await sleep(50);
+              waited += 50;
+            } else {
+              // لو مُعلّق انتظر الاستئناف
+              await new Promise((res) => (typingPromiseResolve = res));
+              typingPromiseResolve = null;
+            }
+          }
+          currentIndex++;
+        }
+        // إنتهت الرسائل أو التوصل للنهاية
+        isPlaying = false;
+        stopBtn.style.display = "none";
+        stopHeartsLoop();
+      }
+
+      /* ===== معالجة انتهاء الأغنية: نضمن إيقاف الكتابة ===== */
+      song.addEventListener("ended", () => {
+        isPlaying = false;
+        isPaused = false;
+        body.classList.remove("paused");
+        stopBtn.style.display = "none";
+        stopHeartsLoop();
+      });
+
+      /* تنظيف عند الخروج */
+      window.addEventListener("beforeunload", () => {
+        try {
+          song.pause();
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
